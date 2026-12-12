@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EstimaPro — Multi-Currency Project Quote &amp; Investment ROI Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='bold' fill='%23FFFFFF'%3E%E2%88%91%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Demo Bar (hidden on print) -->
+  <div class="demo-ribbon no-print">
+    <div class="container ribbon-flex">
+      <a href="../../index.html" class="ribbon-back">
+        <span class="rtl-flip" aria-hidden="true">←</span>
+        <span data-i18n="demo_back">Back to Portfolio</span>
+      </a>
+      <span class="ribbon-tag" data-i18n="demo_badge">Live Demo #3 • Multi-Currency Quote &amp; ROI Calculator</span>
+      <button type="button" class="ribbon-lang" id="lang-toggle">EN / عربي</button>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="container header-flex">
+      <div class="app-brand">
+        <span class="brand-badge" aria-hidden="true">∑</span>
+        <div>
+          <strong>EstimaPro</strong>
+          <small data-i18n="app_sub">Interactive Quote Estimator &amp; Investment ROI Engine</small>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Currency Switcher -->
+      <div class="controls-bar no-print">
+        <div class="mode-pills" role="tablist">
+          <button type="button" class="mode-btn active" data-mode="quote" data-i18n="mode_quote">Project Quote</button>
+          <button type="button" class="mode-btn" data-mode="roi" data-i18n="mode_roi">Investment ROI</button>
+        </div>
+
+        <div class="currency-group" role="group" aria-label="Currency selector">
+          <button type="button" class="curr-btn active" data-curr="USD">USD $</button>
+          <button type="button" class="curr-btn" data-curr="SAR">SAR</button>
+          <button type="button" class="curr-btn" data-curr="AED">AED</button>
+          <button type="button" class="curr-btn" data-curr="EGP">EGP</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- MODE 1: PROJECT QUOTE ESTIMATOR -->
+    <section id="panel-quote" class="calc-grid">
+      <div class="card inputs-card">
+        <h2 data-i18n="q_title">Configure Your Project Scope</h2>
+        <p class="card-sub" data-i18n="q_sub">Pick a quick preset or customize complexity and add-ons for an instant transparent estimate.</p>
+
+        <!-- 3 Quick Scope Presets -->
+        <div class="preset-bar no-print">
+          <span class="preset-lbl" data-i18n="presets_lbl">Quick Presets:</span>
+          <button type="button" class="preset-pill" data-qpreset="starter" data-i18n="qp_starter">Starter Site</button>
+          <button type="button" class="preset-pill" data-qpreset="analytics" data-i18n="qp_analytics">Dashboard + CSV</button>
+          <button type="button" class="preset-pill" data-qpreset="agency" data-i18n="qp_agency">Full Bilingual Suite</button>
+        </div>
+
+        <div class="field">
+          <label data-i18n="q_type_lbl">Solution Type</label>
+          <div class="type-grid" id="q-type-grid">
+            <button type="button" class="type-card active" data-type="landing" data-i18n="qt_landing">Landing Page</button>
+            <button type="button" class="type-card" data-type="multipage" data-i18n="qt_multi">Multi-Page Site</button>
+            <button type="button" class="type-card" data-type="dashboard" data-i18n="qt_dash">Data Dashboard</button>
+            <button type="button" class="type-card" data-type="automation" data-i18n="qt_auto">Sheets / Python</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="slider-head">
+            <label for="q-complexity" data-i18n="q_comp_lbl">Pages / Modules / Workflow Complexity</label>
+            <strong id="q-comp-val">3</strong>
+          </div>
+          <input type="range" id="q-complexity" min="1" max="10" value="3" class="range-input" />
+          <div class="slider-scale">
+            <span data-i18n="q_scale_min">Starter (1)</span>
+            <span data-i18n="q_scale_max">Enterprise (10)</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="q_addons_lbl">Optional Add-Ons</label>
+          <div class="addons-list">
+            <label class="addon-check">
+              <input type="checkbox" id="addon-bilingual" checked />
+              <span data-i18n="ad_bilingual">Bilingual EN / AR (RTL) Support</span>
+              <strong class="addon-price" data-usd="55">+$55</strong>
+            </label>
+            <label class="addon-check">
+              <input type="checkbox" id="addon-seo" />
+              <span data-i18n="ad_seo">Technical SEO &amp; Analytics Setup</span>
+              <strong class="addon-price" data-usd="35">+$35</strong>
+            </label>
+            <label class="addon-check">
+              <input type="checkbox" id="addon-charts" />
+              <span data-i18n="ad_charts">Custom Interactive Charts / CSV Export</span>
+              <strong class="addon-price" data-usd="70">+$70</strong>
+            </label>
+            <label class="addon-check">
+              <input type="checkbox" id="addon-express" />
+              <span data-i18n="ad_express">Express 48-Hour Priority Delivery</span>
+              <strong class="addon-price" data-usd="65">+$65</strong>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card results-card">
+        <div class="result-hero">
+          <span class="res-eyebrow" data-i18n="q_est_lbl">Estimated Investment</span>
+          <strong class="res-big" id="q-total-display">$185 – $218</strong>
+          <div class="res-pills">
+            <span id="q-days-pill">Delivery: 2 Days</span>
+            <span id="q-curr-pill">USD</span>
+          </div>
+        </div>
+
+        <!-- Visual Delivery Timeline Strip -->
+        <div class="roadmap-strip" id="q-roadmap-strip"></div>
+
+        <div class="svg-bar-box">
+          <div class="svg-bar-title" data-i18n="q_share_lbl">Cost Share Breakdown</div>
+          <svg viewBox="0 0 400 26" id="q-share-svg" class="share-svg"></svg>
+        </div>
+
+        <div class="breakdown-list" id="q-breakdown-list"></div>
+
+        <div class="action-row no-print">
+          <button type="button" class="btn btn-primary copy-summary-btn" data-i18n="btn_copy">Copy Quote Summary</button>
+          <button type="button" class="btn btn-outline print-pdf-btn" data-i18n="btn_print">Print / Save PDF</button>
+        </div>
+        <button type="button" class="btn btn-wa-quote no-print" id="send-quote-wa-btn" data-i18n="btn_wa_quote">
+          Send This Exact Quote via WhatsApp
+        </button>
+        <p class="copy-toast" id="quote-toast" hidden></p>
+      </div>
+    </section>
+
+    <!-- MODE 2: REAL ESTATE / LOAN INVESTMENT ROI CALCULATOR -->
+    <section id="panel-roi" class="calc-grid" hidden>
+      <div class="card inputs-card">
+        <h2 data-i18n="r_title">Property &amp; Financing Parameters</h2>
+        <p class="card-sub" data-i18n="r_sub">Simulate mortgage payments, net cap rate, cash-on-cash ROI, and 5-year wealth gain.</p>
+
+        <!-- 4 Regional Market Presets -->
+        <div class="preset-bar no-print">
+          <span class="preset-lbl" data-i18n="market_presets_lbl">Market Presets:</span>
+          <button type="button" class="preset-pill" data-rpreset="us" data-i18n="rp_us">US Rental (USD)</button>
+          <button type="button" class="preset-pill" data-rpreset="riyadh" data-i18n="rp_riyadh">Riyadh Apt (SAR)</button>
+          <button type="button" class="preset-pill" data-rpreset="dubai" data-i18n="rp_dubai">Dubai Studio (AED)</button>
+          <button type="button" class="preset-pill" data-rpreset="cairo" data-i18n="rp_cairo">Cairo Unit (EGP)</button>
+        </div>
+
+        <div class="field">
+          <div class="slider-head">
+            <label for="r-price" data-i18n="r_price_lbl">Asset / Property Price</label>
+            <strong id="r-price-val">$250,000</strong>
+          </div>
+          <input type="range" id="r-price" min="40000" max="1000000" step="5000" value="250000" class="range-input" />
+        </div>
+
+        <div class="field">
+          <div class="slider-head">
+            <label for="r-down" data-i18n="r_down_lbl">Down Payment (%)</label>
+            <strong id="r-down-val">20%</strong>
+          </div>
+          <input type="range" id="r-down" min="5" max="60" step="5" value="20" class="range-input" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="slider-head">
+              <label for="r-rate" data-i18n="r_rate_lbl">Annual Rate (%)</label>
+              <strong id="r-rate-val">6.0%</strong>
+            </div>
+            <input type="range" id="r-rate" min="1" max="18" step="0.25" value="6" class="range-input" />
+          </div>
+          <div class="field">
+            <div class="slider-head">
+              <label for="r-years" data-i18n="r_years_lbl">Loan Term (Yrs)</label>
+              <strong id="r-years-val">15 yrs</strong>
+            </div>
+            <input type="range" id="r-years" min="3" max="30" step="1" value="15" class="range-input" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="slider-head">
+            <label for="r-rent" data-i18n="r_rent_lbl">Expected Monthly Rental Income</label>
+            <strong id="r-rent-val">$2,400</strong>
+          </div>
+          <input type="range" id="r-rent" min="200" max="12000" step="50" value="2400" class="range-input" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="slider-head">
+              <label for="r-opex" data-i18n="r_opex_lbl">Operating Costs (%)</label>
+              <strong id="r-opex-val">15%</strong>
+            </div>
+            <input type="range" id="r-opex" min="0" max="45" step="1" value="15" class="range-input" />
+          </div>
+          <div class="field">
+            <div class="slider-head">
+              <label for="r-apprec" data-i18n="r_apprec_lbl">Annual Appreciation (%)</label>
+              <strong id="r-apprec-val">4.0%</strong>
+            </div>
+            <input type="range" id="r-apprec" min="0" max="12" step="0.5" value="4" class="range-input" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card results-card">
+        <div class="roi-kpis">
+          <div class="roi-kpi">
+            <span data-i18n="r_kpi_pmt">Monthly Mortgage</span>
+            <strong id="r-monthly-pmt">$0</strong>
+          </div>
+          <div class="roi-kpi">
+            <span data-i18n="r_kpi_cash">Monthly Net Cashflow</span>
+            <strong id="r-cashflow">$0</strong>
+          </div>
+          <div class="roi-kpi">
+            <span data-i18n="r_kpi_cap">Net Cap Rate</span>
+            <strong id="r-cap-rate">0%</strong>
+          </div>
+          <div class="roi-kpi">
+            <span data-i18n="r_kpi_coc">Cash-on-Cash ROI</span>
+            <strong id="r-coc-roi">0%</strong>
+          </div>
+          <div class="roi-kpi">
+            <span data-i18n="r_kpi_int">Total Interest Paid</span>
+            <strong id="r-total-int">$0</strong>
+          </div>
+          <div class="roi-kpi kpi-accent">
+            <span data-i18n="r_kpi_5y">5-Year Total Wealth Gain</span>
+            <strong id="r-5y-gain">$0</strong>
+          </div>
+        </div>
+
+        <!-- Principal vs Interest Donut -->
+        <div class="roi-chart-row">
+          <div id="roi-donut-wrap" class="roi-donut-wrap"></div>
+          <div id="roi-donut-legend" class="roi-legend"></div>
+        </div>
+
+        <!-- 5-Year Equity & Cashflow SVG Chart -->
+        <div class="proj-chart-box">
+          <div class="proj-chart-head">
+            <strong data-i18n="r_proj_title">5-Year Equity &amp; Appreciation Projection</strong>
+            <span class="proj-legend-inline">
+              <i style="background:#4F46E5"></i><span data-i18n="leg_equity">Principal + Appr.</span>
+              <i style="background:#0D9488"></i><span data-i18n="leg_cash">Cum. Cashflow</span>
+            </span>
+          </div>
+          <div id="roi-5y-chart"></div>
+        </div>
+
+        <details class="amort-details">
+          <summary data-i18n="r_amort_title">Year-by-Year Amortization Summary</summary>
+          <div class="amort-scroll">
+            <table class="amort-table">
+              <thead>
+                <tr>
+                  <th data-i18n="col_yr">Year</th>
+                  <th data-i18n="col_prin">Principal Paid</th>
+                  <th data-i18n="col_intr">Interest Paid</th>
+                  <th data-i18n="col_bal">Remaining Balance</th>
+                </tr>
+              </thead>
+              <tbody id="amort-body"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="action-row-3 no-print">
+          <button type="button" class="btn btn-primary copy-summary-btn" data-i18n="btn_copy_roi">Copy ROI Report</button>
+          <button type="button" class="btn btn-outline" id="export-amort-btn" data-i18n="btn_export_amort">Export CSV</button>
+          <button type="button" class="btn btn-outline print-pdf-btn" data-i18n="btn_print">Print / PDF</button>
+        </div>
+        <p class="copy-toast" id="roi-toast" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Dental &amp; Aesthetics — Luxury Cosmetic Dentistry</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D3E'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23C8A26A'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Portfolio Demo Bar -->
+  <div class="demo-ribbon no-print">
+    <div class="container demo-ribbon-inner">
+      <a href="../../index.html" class="demo-back">
+        <span class="rtl-flip" aria-hidden="true">←</span>
+        <span data-i18n="demo_back">Back to Portfolio</span>
+      </a>
+      <span class="demo-tag" data-i18n="demo_badge">Live Demo #1 • Clinic Landing Page</span>
+      <button type="button" class="demo-lang-btn" id="lang-toggle">EN / عربي</button>
+    </div>
+  </div>
+
+  <!-- Clinic Navigation -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#hero" class="clinic-brand">
+        <span class="clinic-logo-mark" aria-hidden="true">✦</span>
+        <div>
+          <strong data-i18n="brand_name">LUMINA</strong>
+          <small data-i18n="brand_sub">Dental &amp; Aesthetics</small>
+        </div>
+      </a>
+
+      <nav class="clinic-nav" aria-label="Clinic navigation">
+        <a href="#services" data-i18n="nav_treatments">Treatments</a>
+        <a href="#results" data-i18n="nav_results">Smile Results</a>
+        <a href="#doctors" data-i18n="nav_doctors">Specialists</a>
+        <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="header-cta">
+        <button type="button" class="btn btn-gold open-booking-btn" data-i18n="cta_book">Book Consultation</button>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#services" data-i18n="nav_treatments">Treatments</a>
+      <a href="#results" data-i18n="nav_results">Smile Results</a>
+      <a href="#doctors" data-i18n="nav_doctors">Specialists</a>
+      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <button type="button" class="btn btn-gold open-booking-btn" data-i18n="cta_book">Book Consultation</button>
+    </div>
+  </header>
+
+  <main class="no-print">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <span class="luxury-pill" data-i18n="hero_pill">Award-Winning Digital Smile Studio</span>
+          <h1 data-i18n="hero_title">Precision Cosmetic Dentistry Crafted for Natural Confidence</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Experience pain-free porcelain veneers, 3D-guided implants, and laser whitening using ultra-low radiation imaging in a serene, boutique clinic.
+          </p>
+          <div class="hero-buttons">
+            <button type="button" class="btn btn-gold btn-lg open-booking-btn" data-i18n="cta_book_free">Book Smile Assessment</button>
+            <a href="#results" class="btn btn-outline btn-lg" data-i18n="cta_see_results">View Before &amp; After</a>
+          </div>
+          <div class="trust-strip">
+            <div><strong>12,000+</strong><span data-i18n="stat_smiles">Smiles Designed</span></div>
+            <div><strong>4.9 ★</strong><span data-i18n="stat_rating">Patient Rating</span></div>
+            <div><strong>3D Scan</strong><span data-i18n="stat_tech">Digital Preview</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap">
+          <div class="clinic-hero-card">
+            <div class="hero-photo-wrap">
+              <div class="hero-card-badge" data-i18n="card_badge">Same-Week Digital Smile Preview</div>
+              <img src="assets/hero-smile-preview.jpg" alt="Same-Week 3D Digital Smile Preview in Lumina Dental Studio" class="hero-photo" />
+            </div>
+            <div class="hero-card-footer">
+              <div>
+                <strong data-i18n="card_doc">Dr. Nadia Mansour, DDS</strong>
+                <span data-i18n="card_doc_role">Lead Prosthodontist • 14 Yrs Exp</span>
+              </div>
+              <span class="open-pill" data-i18n="card_open">Open Today</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatments / Services Tabs -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="srv_eyebrow">Tailored Care</span>
+          <h2 data-i18n="srv_title">Signature Dental &amp; Aesthetic Treatments</h2>
+          <p data-i18n="srv_sub">Select a specialty below to view transparent pricing and estimated appointment duration.</p>
+        </div>
+
+        <div class="tabs-bar" id="service-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-cat="cosmetic" data-i18n="tab_cosmetic">Cosmetic &amp; Veneers</button>
+          <button type="button" class="tab-btn" data-cat="implants" data-i18n="tab_implants">3D Implants</button>
+          <button type="button" class="tab-btn" data-cat="ortho" data-i18n="tab_ortho">Clear Aligners</button>
+          <button type="button" class="tab-btn" data-cat="whitening" data-i18n="tab_whitening">Laser Whitening</button>
+        </div>
+
+        <div class="treatments-grid" id="treatments-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Before / After Smile Makeover Slider (3 Cases) -->
+    <section class="section section-tinted" id="results">
+      <div class="container ba-layout">
+        <div class="ba-copy">
+          <span class="eyebrow" data-i18n="ba_eyebrow">Real Clinical Precision</span>
+          <h2 data-i18n="ba_title">Interactive Before &amp; After Smile Transformation</h2>
+          <p id="ba-case-desc" data-i18n="ba_desc">
+            Switch between 3 clinical cases below and drag the gold handle across the digital scan to inspect the transformation.
+          </p>
+
+          <!-- 3 Case Preset Buttons -->
+          <div class="ba-case-pills" id="ba-case-pills" role="tablist">
+            <button type="button" class="case-pill active" data-ba="veneers" data-i18n="ba_case_veneers">Porcelain Veneers</button>
+            <button type="button" class="case-pill" data-ba="whitening" data-i18n="ba_case_whitening">Laser Whitening</button>
+            <button type="button" class="case-pill" data-ba="aligners" data-i18n="ba_case_aligners">Clear Aligners</button>
+          </div>
+
+          <ul class="ba-points" id="ba-points">
+            <li data-i18n="ba_pt_1">Zero-sensitivity enamel preparation</li>
+            <li data-i18n="ba_pt_2">Custom shade matching to natural translucency</li>
+            <li data-i18n="ba_pt_3">Completed in just 2 clinic visits</li>
+          </ul>
+          <button type="button" class="btn btn-teal open-booking-btn" data-i18n="cta_book_veneer">Book Consultation</button>
+        </div>
+
+        <div class="ba-widget">
+          <div class="ba-stage" id="ba-stage" dir="ltr">
+            <div class="ba-layer ba-after" id="ba-after-layer">
+              <img id="ba-after-img" class="ba-img" src="assets/veneers-after.jpg" alt="After dental treatment result" draggable="false" />
+            </div>
+            <div class="ba-layer ba-before" id="ba-before-layer">
+              <img id="ba-before-img" class="ba-img" src="assets/veneers-before.jpg" alt="Before dental treatment" draggable="false" />
+            </div>
+
+            <span class="ba-label ba-label-left" data-i18n="ba_before">Before</span>
+            <span class="ba-label ba-label-right" data-i18n="ba_after">After</span>
+
+            <div class="ba-handle" id="ba-handle" style="left: 50%;">
+              <span class="ba-knob" aria-hidden="true">⇄</span>
+            </div>
+
+            <input type="range" min="4" max="96" value="50" id="ba-range" class="ba-range" aria-label="Before and after comparison slider" />
+          </div>
+          <div class="ba-caption-bar">
+            <span class="ba-cap-before" id="ba-cap-before"></span>
+            <span class="ba-cap-arrow rtl-flip" aria-hidden="true">→</span>
+            <span class="ba-cap-after" id="ba-cap-after"></span>
+          </div>
+          <p class="ba-hint" data-i18n="ba_drag_hint">Drag slider left or right to compare clinical outcome</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Our Specialists Section -->
+    <section class="section" id="doctors">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="doc_eyebrow">Clinical Board</span>
+          <h2 data-i18n="doc_title">Meet Our Accredited Specialists</h2>
+          <p data-i18n="doc_sub">Book directly with your preferred specialist—each fluent in English and Arabic consultations.</p>
+        </div>
+
+        <div class="doctors-grid" id="doctors-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-tinted" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="rev_eyebrow">Patient Stories</span>
+          <h2 data-i18n="rev_title">Trusted by Patients Across the Region</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p data-i18n="rev_1_text">"Seeing the 3D digital preview before touching my teeth gave me complete peace of mind. My veneers look completely natural."</p>
+            <strong data-i18n="rev_1_name">Sara Al-Khatib</strong>
+            <span data-i18n="rev_1_srv">Porcelain Veneers</span>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p data-i18n="rev_2_text">"Booked online in two minutes and had zero waiting time at the clinic. Painless laser whitening in a single lunch break."</p>
+            <strong data-i18n="rev_2_name">Daniel Brooks</strong>
+            <span data-i18n="rev_2_srv">Laser Whitening</span>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p data-i18n="rev_3_text">"Clear pricing upfront, spotless hygiene standards, and warm doctors who explain every step in English and Arabic."</p>
+            <strong data-i18n="rev_3_name">Omar Hassan</strong>
+            <span data-i18n="rev_3_srv">Clear Aligners</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="faq_eyebrow">Common Questions</span>
+          <h2 data-i18n="faq_title">Everything You Should Know Before Visiting</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span data-i18n="faq_1_q">Do I get a 3D smile preview before starting veneers or aligners?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="faq_1_a">Yes. Every cosmetic and orthodontic consultation includes a digital intraoral scan so you can preview your final tooth shape and alignment on screen before any treatment begins.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq_2_q">Are installment plans available for implants and veneers?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p data-i18n="faq_2_a">Yes, we offer 0% interest 3-to-6 month payment milestones split across your scan, fitting, and final placement visits.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq_3_q">How quickly can I book an emergency or weekend slot?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p data-i18n="faq_3_a">We hold same-day emergency slots daily and remain open Saturdays from 10:00 AM to 6:00 PM. Use the instant booking button to reserve your time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="clinic-footer no-print">
+    <div class="container footer-flex">
+      <div>
+        <strong data-i18n="brand_name">LUMINA</strong> — <span data-i18n="footer_addr">Downtown Medical Plaza • Open Sat–Thu</span>
+      </div>
+      <a href="../../index.html" class="footer-back" data-i18n="demo_back">Back to Portfolio</a>
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-overlay" id="booking-modal" hidden role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="modal-card">
+      <div class="modal-top no-print">
+        <h3 id="booking-title" data-i18n="modal_title">Reserve Your Consultation</h3>
+        <button type="button" class="modal-x" id="close-booking" aria-label="Close">✕</button>
+      </div>
+
+      <form id="booking-form" class="booking-form no-print">
+        <div class="field">
+          <label for="bk-treatment" data-i18n="bk_treatment">Treatment</label>
+          <select id="bk-treatment"></select>
+          <div class="bk-estimate-strip" id="bk-estimate-strip"></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bk-doctor" data-i18n="bk_doctor">Specialist</label>
+            <select id="bk-doctor">
+              <option value="Dr. Nadia Mansour">Dr. Nadia Mansour</option>
+              <option value="Dr. Kareem Zayed">Dr. Kareem Zayed</option>
+              <option value="Dr. Elena Vance">Dr. Elena Vance</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bk-date" data-i18n="bk_date">Preferred Date</label>
+            <input type="date" id="bk-date" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="bk_slot">Available Time Slot</label>
+          <div class="slot-pills" id="slot-pills">
+            <button type="button" class="slot-pill active" data-slot="10:30 AM">10:30 AM</button>
+            <button type="button" class="slot-pill" data-slot="01:00 PM">01:00 PM</button>
+            <button type="button" class="slot-pill" data-slot="04:30 PM">04:30 PM</button>
+            <button type="button" class="slot-pill" data-slot="07:00 PM">07:00 PM</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bk-name" data-i18n="bk_name">Full Name</label>
+            <input type="text" id="bk-name" required data-i18n-placeholder="bk_name_ph" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="bk-phone" data-i18n="bk_phone">Phone / WhatsApp</label>
+            <input type="tel" id="bk-phone" required data-i18n-placeholder="bk_phone_ph" placeholder="+1 / +20 / +966..." />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-full" data-i18n="bk_confirm">Confirm Appointment</button>
+      </form>
+
+      <!-- Confirmation Ticket -->
+      <div class="ticket-box" id="booking-ticket" hidden>
+        <div class="ticket-check">✓</div>
+        <h4 data-i18n="ticket_title">Appointment Reserved!</h4>
+        <p class="ticket-sub" data-i18n="ticket_sub">Show this reference code at reception (Demo Preview):</p>
+        <div class="ticket-details" id="ticket-details"></div>
+        <div class="ticket-actions no-print">
+          <button type="button" class="btn btn-outline" id="print-ticket-btn" data-i18n="ticket_print">Print / Save Receipt</button>
+          <button type="button" class="btn btn-teal" id="book-another-btn" data-i18n="ticket_again">Book Another Slot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

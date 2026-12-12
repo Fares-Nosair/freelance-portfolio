@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseMetrics — Interactive Sales Analytics &amp; CSV Cleaner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Crect x='6' y='17' width='5' height='9' rx='1.5' fill='%2338BDF8'/%3E%3Crect x='13.5' y='11' width='5' height='15' rx='1.5' fill='%23818CF8'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1.5' fill='%232DD4BF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Demo Bar -->
+  <div class="demo-ribbon">
+    <div class="container ribbon-flex">
+      <a href="../../index.html" class="ribbon-back">
+        <span class="rtl-flip" aria-hidden="true">←</span>
+        <span data-i18n="demo_back">Back to Portfolio</span>
+      </a>
+      <span class="ribbon-tag" data-i18n="demo_badge">Live Demo #2 • Interactive Data Dashboard &amp; CSV Cleaner</span>
+      <button type="button" class="ribbon-lang" id="lang-toggle">EN / عربي</button>
+    </div>
+  </div>
+
+  <!-- Dashboard Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="app-brand">
+        <span class="app-icon" aria-hidden="true">◈</span>
+        <div>
+          <strong>PulseMetrics</strong>
+          <small data-i18n="app_sub">Browser-Based Analytics &amp; Data Hygiene</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline" id="download-sample-btn" data-i18n="btn_sample_csv">Sample Messy CSV</button>
+        <label class="btn btn-outline upload-label">
+          <span data-i18n="btn_upload_csv">Upload CSV</span>
+          <input type="file" id="csv-upload" accept=".csv,text/csv" hidden />
+        </label>
+        <button type="button" class="btn btn-outline" id="export-json-btn" data-i18n="btn_export_json">Export JSON</button>
+        <button type="button" class="btn btn-primary" id="export-csv-btn" data-i18n="btn_export_csv">Export Cleaned CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dash-main">
+    <!-- Drag & Drop CSV Zone -->
+    <section class="dropzone" id="csv-dropzone">
+      <span class="dropzone-icon" aria-hidden="true">⇪</span>
+      <span data-i18n="drop_hint">Drag &amp; drop any .CSV file here to inspect and auto-clean locally in your browser (100% private)</span>
+    </section>
+
+    <!-- Dataset Mode Bar -->
+    <section class="toolbar-card">
+      <div class="dataset-switch">
+        <span class="toolbar-lbl" data-i18n="lbl_dataset">Dataset:</span>
+        <button type="button" class="ds-btn active" data-ds="clean" data-i18n="ds_clean">E-Commerce Sales</button>
+        <button type="button" class="ds-btn" data-ds="saas" data-i18n="ds_saas">SaaS MRR 2026</button>
+        <button type="button" class="ds-btn" data-ds="messy" data-i18n="ds_messy">Messy Retail Export (Test Cleaner)</button>
+      </div>
+
+      <div class="filters-group">
+        <select id="filter-region" aria-label="Filter by region"></select>
+        <select id="filter-category" aria-label="Filter by category"></select>
+        <input type="search" id="filter-search" data-i18n-placeholder="search_ph" placeholder="Search product or order ID..." />
+      </div>
+    </section>
+
+    <!-- Data Quality Alert Banner -->
+    <section class="quality-banner" id="quality-banner" hidden>
+      <div class="quality-info">
+        <span class="quality-icon">⚠</span>
+        <div>
+          <strong id="quality-title">Data Quality Issues Detected</strong>
+          <p id="quality-desc"></p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-clean" id="auto-clean-btn" data-i18n="btn_auto_clean">Auto-Clean &amp; Deduplicate</button>
+    </section>
+
+    <!-- Cleaning Audit Diff Drawer + Reset Toggle -->
+    <section class="audit-drawer" id="audit-drawer" hidden>
+      <div class="audit-head">
+        <div class="audit-summary" id="clean-toast" role="status" aria-live="polite"></div>
+        <div class="audit-controls">
+          <button type="button" class="btn btn-sm-pill" id="toggle-audit-btn" data-i18n="btn_view_log">View Audit Log</button>
+          <button type="button" class="btn btn-sm-pill btn-reset" id="reset-raw-btn" data-i18n="btn_reset_raw">Reset to Raw</button>
+        </div>
+      </div>
+      <ul class="audit-log-list" id="audit-log-list" hidden></ul>
+    </section>
+
+    <!-- KPI Cards (5 Metrics incl. Data Health Score) -->
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-lbl" data-i18n="kpi_rev">Total Revenue</span>
+        <strong class="kpi-val" id="kpi-revenue">$0</strong>
+        <span class="kpi-sub" id="kpi-rev-sub">Active filtered orders</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-lbl" data-i18n="kpi_orders">Valid Records</span>
+        <strong class="kpi-val" id="kpi-orders">0</strong>
+        <span class="kpi-sub" id="kpi-orders-sub">After quality check</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-lbl" data-i18n="kpi_aov">Avg. Order Value</span>
+        <strong class="kpi-val" id="kpi-aov">$0</strong>
+        <span class="kpi-sub" data-i18n="kpi_aov_sub">Mean transaction value</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-lbl" data-i18n="kpi_units">Units Sold</span>
+        <strong class="kpi-val" id="kpi-units">0</strong>
+        <span class="kpi-sub" data-i18n="kpi_units_sub">Total item quantity</span>
+      </article>
+      <article class="kpi-card kpi-health">
+        <span class="kpi-lbl" data-i18n="kpi_health">Data Health Score</span>
+        <strong class="kpi-val" id="kpi-health-val">100%</strong>
+        <span class="kpi-sub" id="kpi-health-sub">Clean &amp; Verified</span>
+      </article>
+    </section>
+
+    <!-- Charts Grid -->
+    <section class="charts-grid">
+      <!-- Monthly Revenue Bar / Area Chart -->
+      <article class="panel chart-wide">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="chart_monthly">Monthly Revenue Trend</h2>
+            <p data-i18n="chart_monthly_sub">Hover points or bars for exact revenue &amp; order count</p>
+          </div>
+          <div class="chart-mode-pills" role="tablist">
+            <button type="button" class="cm-btn active" data-cm="bar" data-i18n="cm_bar">Monthly Bars</button>
+            <button type="button" class="cm-btn" data-cm="area" data-i18n="cm_area">Cumulative Area</button>
+          </div>
+        </div>
+        <div class="svg-wrap" id="bar-chart-wrap"></div>
+      </article>
+
+      <!-- Category Share Donut Chart -->
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="chart_cat">Category Revenue Share</h2>
+            <p data-i18n="chart_cat_sub">Live share across filtered rows</p>
+          </div>
+        </div>
+        <div class="donut-layout">
+          <div id="donut-chart-wrap" class="donut-wrap"></div>
+          <ul id="donut-legend" class="donut-legend"></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Middle Breakdown Grid: Top Products + Regional Revenue -->
+    <section class="mid-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="top_products">Top Products by Revenue</h2>
+            <p data-i18n="top_products_sub">Ranked dynamically from clean dataset</p>
+          </div>
+        </div>
+        <div id="top-products-list" class="ranked-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="reg_breakdown">Revenue by Region</h2>
+            <p data-i18n="reg_breakdown_sub">Geographic share across active filters</p>
+          </div>
+        </div>
+        <div id="region-bars-list" class="ranked-list"></div>
+      </article>
+    </section>
+
+    <!-- Data Table -->
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="table_title">Transactions Inspector</h2>
+          <p id="table-count-sub">Showing 0 rows</p>
+        </div>
+        <span class="mono-pill" data-i18n="table_sort_hint">Click headers to sort</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-sort="id" class="sortable" data-i18n="col_id">Order ID</th>
+              <th data-sort="date" class="sortable" data-i18n="col_date">Date</th>
+              <th data-sort="product" class="sortable" data-i18n="col_product">Product</th>
+              <th data-sort="category" class="sortable" data-i18n="col_category">Category</th>
+              <th data-sort="region" class="sortable" data-i18n="col_region">Region</th>
+              <th data-sort="units" class="sortable num" data-i18n="col_units">Units</th>
+              <th data-sort="amount" class="sortable num" data-i18n="col_amount">Revenue</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
