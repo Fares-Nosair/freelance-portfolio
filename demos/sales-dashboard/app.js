@@ -11,6 +11,7 @@
   var TEXT = {
     en: {
       page_title: "PulseMetrics — Interactive Sales Analytics & CSV Cleaner",
+      brand_name: "PulseMetrics",
       demo_back: "Back to Portfolio",
       demo_badge: "Live Demo #2 • Interactive Data Dashboard & CSV Cleaner",
       app_sub: "Browser-Based Analytics & Data Hygiene",
@@ -67,18 +68,19 @@
       no_rows: "No matching records found."
     },
     ar: {
-      page_title: "PulseMetrics — لوحة تحليلات المبيعات وتنظيف ملفات CSV",
+      page_title: "نبض البيانات — لوحة تحليلات المبيعات وتنظيف الجداول",
+      brand_name: "نبض البيانات",
       demo_back: "العودة للمعرض",
-      demo_badge: "تجربة حية #2 • لوحة بيانات تفاعلية ومنظف CSV",
+      demo_badge: "تجربة حية #2 • لوحة بيانات تفاعلية ومنظف الجداول",
       app_sub: "تحليلات فورية وتنظيف بيانات في المتصفح",
-      btn_sample_csv: "تحميل عينة CSV غير منظمة",
-      btn_upload_csv: "رفع ملف CSV",
-      btn_export_json: "تصدير JSON",
-      btn_export_csv: "تصدير CSV النظيف",
-      drop_hint: "اسحب وأفلت أي ملف .CSV هنا لفحصه وتنظيفه محلياً في متصفحك (خصوصية 100%)",
+      btn_sample_csv: "تحميل عينة غير منظمة",
+      btn_upload_csv: "رفع ملف بيانات",
+      btn_export_json: "تصدير البيانات",
+      btn_export_csv: "تصدير الجدول النظيف",
+      drop_hint: "اسحب وأفلت أي ملف جداول هنا لفحصه وتنظيفه محلياً في متصفحك (خصوصية 100%)",
       lbl_dataset: "البيانات:",
       ds_clean: "مبيعات المتجر",
-      ds_saas: "اشتراكات SaaS 2026",
+      ds_saas: "اشتراكات السحابة 2026",
       ds_messy: "ملف غير منظم (جرّب التنظيف)",
       search_ph: "ابحث بالمنتج أو رقم الطلب...",
       btn_auto_clean: "تنظيف تلقائي وإزالة التكرار",
@@ -204,6 +206,44 @@
     { id: "ORD-513", date: "2026-06-07", product: "Analytics Pro Annual", category: "SaaS Licenses", region: "GCC & MENA", units: 18, amount: "$4,320" },
     { id: "ORD-514", date: "2026-06-18", product: "Smart Kiosk Stand", category: "hardware", region: "Europe", units: 4, amount: "2200" }
   ];
+
+  var AR_LABELS = {
+    "Hardware": "الأجهزة والمعدات",
+    "SaaS Licenses": "التراخيص السحابية",
+    "Accessories": "الملحقات",
+    "Consulting": "الاستشارات",
+    "Enterprise Plan": "خطة المؤسسات",
+    "Growth Plan": "خطة النمو",
+    "Starter Plan": "خطة البداية",
+    "Add-Ons": "إضافات برمجية",
+    "Other": "أخرى",
+    "(Blank)": "(فارغ)",
+    "GCC & MENA": "الخليج والشرق الأوسط",
+    "North America": "أمريكا الشمالية",
+    "Europe": "أوروبا",
+    "Asia Pacific": "آسيا والمحيط الهادئ",
+    "CloudPOS Terminal": "جهاز نقاط البيع السحابي",
+    "Analytics Pro Annual": "باقة التحليلات السنوية",
+    "Workflow Automation Pack": "حزمة أتمتة سير العمل",
+    "Smart Kiosk Stand": "منصة الخدمة الذاتية",
+    "Custom API Connector": "رابط برمجي مخصص",
+    "ERP Migration Audit": "مراجعة وترحيل الأنظمة",
+    "Team Seat Add-on": "مقاعد فريق إضافية",
+    "USB-C Dock Hub": "محول توصيل متعدد",
+    "Barcode Scanner X2": "قارئ باركود احترافي",
+    "Thermal Receipt Pack": "حزمة ورق حراري",
+    "Enterprise Workspace": "مساحة عمل المؤسسات",
+    "Growth Team (25 Seats)": "فريق النمو (25 مقعداً)",
+    "AI Automation Pack": "باقة الأتمتة الذكية",
+    "Starter Pro Annual": "الباقة الأساسية السنوية",
+    "API Sync Add-On": "إضافة مزامنة البيانات"
+  };
+
+  function trLabel(val) {
+    var s = String(val || "").trim();
+    if (state.lang !== "ar") return s;
+    return AR_LABELS[s] || s;
+  }
 
   var PALETTE = ["#38BDF8", "#2DD4BF", "#818CF8", "#F59E0B", "#EC4899", "#34D399"];
 
@@ -452,14 +492,14 @@
     var regSelect = document.getElementById("filter-region");
     regSelect.innerHTML = '<option value="ALL">' + escapeHtml(TEXT[state.lang].all_regions) + '</option>' +
       Object.keys(regions).sort().map(function (r) {
-        return '<option value="' + escapeHtml(r) + '">' + escapeHtml(r) + '</option>';
+        return '<option value="' + escapeHtml(r) + '">' + escapeHtml(trLabel(r)) + '</option>';
       }).join("");
     regSelect.value = state.regionFilter;
 
     var catSelect = document.getElementById("filter-category");
     catSelect.innerHTML = '<option value="ALL">' + escapeHtml(TEXT[state.lang].all_categories) + '</option>' +
       Object.keys(cats).sort().map(function (c) {
-        return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+        return '<option value="' + escapeHtml(c) + '">' + escapeHtml(trLabel(c)) + '</option>';
       }).join("");
     catSelect.value = state.categoryFilter;
   }
@@ -690,7 +730,7 @@
       var pct = Math.round((item.val / grand) * 100);
       var color = PALETTE[idx % PALETTE.length];
       return '<li>' +
-        '<span class="legend-left"><span class="legend-dot" style="background:' + color + '"></span>' + escapeHtml(item.name) + '</span>' +
+        '<span class="legend-left"><span class="legend-dot" style="background:' + color + '"></span>' + escapeHtml(trLabel(item.name)) + '</span>' +
         '<strong>' + pct + '% (' + formatMoney(item.val) + ')</strong>' +
       '</li>';
     }).join("");
@@ -729,7 +769,7 @@
       var w = Math.round((item.val / max) * 100);
       var pct = grand ? Math.round((item.val / grand) * 100) : 0;
       return '<div class="rank-item">' +
-        '<div class="rank-top"><span>' + escapeHtml(item.name) + '</span><span>' + formatMoney(item.val) + ' (' + pct + '%)</span></div>' +
+        '<div class="rank-top"><span>' + escapeHtml(trLabel(item.name)) + '</span><span>' + formatMoney(item.val) + ' (' + pct + '%)</span></div>' +
         '<div class="rank-bar-bg"><div class="' + fillClass + '" style="width:' + w + '%"></div></div>' +
       '</div>';
     }).join("");
@@ -752,14 +792,15 @@
       var badAmt = isNaN(amt) || amt <= 0;
       var badUnits = isNaN(units) || units <= 0;
       var rowClass = r._isBad || r._isDup ? ' class="row-dirty"' : '';
-      var dupBadge = r._isDup ? '<span class="badge-dup">DUP</span>' : '';
+      var dupBadge = r._isDup ? '<span class="badge-dup">' + (state.lang === "ar" ? "مكرر" : "DUP") + '</span>' : '';
+      var regText = String(r.region || "").trim();
 
       return '<tr' + rowClass + '>' +
         '<td>' + escapeHtml(r.id) + dupBadge + '</td>' +
         '<td>' + escapeHtml(r.date) + '</td>' +
-        '<td>' + escapeHtml(r.product) + '</td>' +
-        '<td>' + escapeHtml(r.category) + '</td>' +
-        '<td' + (!String(r.region || "").trim() ? ' class="bad-cell"' : '') + '>' + escapeHtml(String(r.region || "").trim() || "MISSING") + '</td>' +
+        '<td>' + escapeHtml(trLabel(r.product)) + '</td>' +
+        '<td>' + escapeHtml(trLabel(r.category)) + '</td>' +
+        '<td' + (!regText ? ' class="bad-cell"' : '') + '>' + escapeHtml(regText ? trLabel(regText) : (state.lang === "ar" ? "مفقود" : "MISSING")) + '</td>' +
         '<td class="num' + (badUnits ? ' bad-cell' : '') + '">' + escapeHtml(String(r.units)) + '</td>' +
         '<td class="num' + (badAmt ? ' bad-cell' : '') + '">' + (badAmt ? escapeHtml(String(r.amount)) : formatMoney(amt)) + '</td>' +
       '</tr>';

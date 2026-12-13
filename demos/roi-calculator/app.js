@@ -10,10 +10,10 @@
   var isSafeMode = Boolean(cfg.platformSafeMode) || /[?&]safe=1(&|$)/.test(window.location.search);
 
   var CURRENCIES = {
-    USD: { rate: 1, symbolEn: "$", symbolAr: "$" },
-    SAR: { rate: 3.75, symbolEn: "SAR ", symbolAr: "ر.س " },
-    AED: { rate: 3.67, symbolEn: "AED ", symbolAr: "د.إ " },
-    EGP: { rate: 49.5, symbolEn: "EGP ", symbolAr: "ج.م " }
+    USD: { rate: 1, symbolEn: "$", symbolAr: "$", labelAr: "دولار أمريكي" },
+    SAR: { rate: 3.75, symbolEn: "SAR ", symbolAr: "ر.س ", labelAr: "ريال سعودي" },
+    AED: { rate: 3.67, symbolEn: "AED ", symbolAr: "د.إ ", labelAr: "درهم إماراتي" },
+    EGP: { rate: 49.5, symbolEn: "EGP ", symbolAr: "ج.م ", labelAr: "جنيه مصري" }
   };
 
   var BASE_SOLUTIONS = {
@@ -39,6 +39,11 @@
   var TEXT = {
     en: {
       page_title: "EstimaPro — Multi-Currency Project Quote & Investment ROI Calculator",
+      brand_name: "EstimaPro",
+      curr_usd: "USD $",
+      curr_sar: "SAR",
+      curr_aed: "AED",
+      curr_egp: "EGP",
       demo_back: "Back to Portfolio",
       demo_badge: "Live Demo #3 • Multi-Currency Quote & ROI Calculator",
       app_sub: "Interactive Quote Estimator & Investment ROI Engine",
@@ -110,35 +115,40 @@
       rd_3: "QA & Final Handoff"
     },
     ar: {
-      page_title: "EstimaPro — حاسبة تسعير المشاريع وعائد الاستثمار متعددة العملات",
+      page_title: "إستيما برو — حاسبة تسعير المشاريع وعائد الاستثمار",
+      brand_name: "إستيما برو",
+      curr_usd: "دولار $",
+      curr_sar: "ريال",
+      curr_aed: "درهم",
+      curr_egp: "جنيه",
       demo_back: "العودة للمعرض",
       demo_badge: "تجربة حية #3 • حاسبة تسعير وعائد استثمار متعددة العملات",
       app_sub: "محرك فوري لتسعير المشاريع وحساب العائد المالي",
       mode_quote: "تسعير مشروع",
-      mode_roi: "عائد الاستثمار ROI",
+      mode_roi: "عائد الاستثمار",
       q_title: "حدد نطاق مشروعك",
       q_sub: "اختر قالباً جاهزاً أو عدّل التعقيد والإضافات للحصول على تقدير فوري شفاف.",
       presets_lbl: "قوالب سريعة:",
       qp_starter: "موقع تعريفي",
-      qp_analytics: "لوحة بيانات + CSV",
+      qp_analytics: "لوحة بيانات + جداول",
       qp_agency: "باقة ثنائية اللغة",
       q_type_lbl: "نوع المشروع",
       qt_landing: "صفحة هبوط",
       qt_multi: "موقع متعدد الصفحات",
       qt_dash: "لوحة بيانات",
-      qt_auto: "أتمتة Sheets / بايثون",
+      qt_auto: "أتمتة الجداول / بايثون",
       q_comp_lbl: "عدد الصفحات / الوحدات / تعقيد الأتمتة",
       q_scale_min: "بسيط (1)",
       q_scale_max: "متكامل (10)",
       q_addons_lbl: "إضافات اختيارية",
-      ad_bilingual: "دعم ثنائي اللغة عربي / إنجليزي (RTL)",
-      ad_seo: "تهيئة محركات البحث SEO والتحليلات",
-      ad_charts: "رسوم بيانية تفاعلية وتصدير CSV",
+      ad_bilingual: "دعم ثنائي اللغة عربي / إنجليزي (يمين لليسار)",
+      ad_seo: "تهيئة محركات البحث والتحليلات",
+      ad_charts: "رسوم بيانية تفاعلية وتصدير الجداول",
       ad_express: "تسليم سريع خلال 48 ساعة",
       q_est_lbl: "التكلفة التقديرية",
       q_share_lbl: "توزيع حصص التكلفة",
       btn_copy: "نسخ ملخص العرض",
-      btn_print: "طباعة / PDF",
+      btn_print: "طباعة / حفظ مستند",
       btn_wa_quote: "إرسال هذا العرض عبر واتساب",
       r_title: "بيانات الأصل والتمويل",
       r_sub: "احسب القسط الشهري، صافي معدل الرسملة، العائد على النقد، ومكاسب الثروة خلال 5 سنوات.",
@@ -319,7 +329,9 @@
     var days = isExpress ? 2 : Math.max(2, sol.daysBase + Math.ceil(comp / 3));
 
     document.getElementById("q-total-display").textContent = fmtCurrency(totalLow) + " – " + fmtCurrency(totalHigh);
-    document.getElementById("q-curr-pill").textContent = state.currency;
+    document.getElementById("q-curr-pill").textContent = state.lang === "ar"
+      ? CURRENCIES[state.currency].labelAr
+      : state.currency;
     document.getElementById("q-days-pill").textContent = state.lang === "ar"
       ? "مدة التنفيذ: " + days + " أيام"
       : "Delivery: " + days + " Days";
