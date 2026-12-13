@@ -393,7 +393,7 @@
   };
 
   var state = {
-    lang: localStorage.getItem("portfolio_lang") === "ar" ? "ar" : "en",
+    lang: /[?&]lang=ar(&|$)/.test(window.location.search) ? "ar" : (/[?&]lang=en(&|$)/.test(window.location.search) ? "en" : (localStorage.getItem("portfolio_lang") === "ar" ? "ar" : "en")),
     theme: localStorage.getItem("portfolio_theme") === "light" ? "light" : "dark",
     filter: "all",
     activeCaseKey: null,

@@ -184,7 +184,7 @@
   };
 
   var state = {
-    lang: localStorage.getItem("portfolio_lang") === "ar" ? "ar" : "en",
+    lang: /[?&]lang=ar(&|$)/.test(window.location.search) ? "ar" : (/[?&]lang=en(&|$)/.test(window.location.search) ? "en" : (localStorage.getItem("portfolio_lang") === "ar" ? "ar" : "en")),
     mode: "quote",
     currency: "USD",
     solutionType: "landing",

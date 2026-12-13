@@ -208,7 +208,7 @@
   var PALETTE = ["#38BDF8", "#2DD4BF", "#818CF8", "#F59E0B", "#EC4899", "#34D399"];
 
   var state = {
-    lang: localStorage.getItem("portfolio_lang") === "ar" ? "ar" : "en",
+    lang: /[?&]lang=ar(&|$)/.test(window.location.search) ? "ar" : (/[?&]lang=en(&|$)/.test(window.location.search) ? "en" : (localStorage.getItem("portfolio_lang") === "ar" ? "ar" : "en")),
     datasetName: "clean",
     chartMode: "bar",
     rows: [],
